@@ -14,16 +14,8 @@ from security import hash_password, verify_password
 from auth import create_token, verify_token
 
 
-# --------------------------------
-# CREATE FASTAPI APP
-# --------------------------------
-
 app = FastAPI()
 
-
-# --------------------------------
-# CORS
-# --------------------------------
 
 app.add_middleware(
     CORSMiddleware,
@@ -37,18 +29,10 @@ app.add_middleware(
 )
 
 
-# --------------------------------
-# OAUTH2
-# --------------------------------
 
 oauth2_scheme = OAuth2PasswordBearer(
     tokenUrl="login"
 )
-
-
-# --------------------------------
-# GET CURRENT USER
-# --------------------------------
 
 def get_current_user(
     token: str = Depends(oauth2_scheme),
@@ -78,16 +62,10 @@ def get_current_user(
     return user
 
 
-# --------------------------------
-# CREATE DATABASE TABLES
-# --------------------------------
 
 Base.metadata.create_all(bind=engine)
 
 
-# --------------------------------
-# HOME
-# --------------------------------
 
 @app.get("/")
 def home():
@@ -96,9 +74,6 @@ def home():
     }
 
 
-# --------------------------------
-# ABOUT
-# --------------------------------
 
 @app.get("/about")
 def about_func():
@@ -109,20 +84,12 @@ def about_func():
     }
 
 
-# --------------------------------
-# HELLO
-# --------------------------------
-
 @app.get("/hello")
 def hello_fun():
     return {
         "message": "Hello from my Diary API!"
     }
 
-
-# --------------------------------
-# CREATE DIARY
-# --------------------------------
 
 @app.post("/diary", response_model=DiaryResponse)
 def create(
@@ -144,9 +111,6 @@ def create(
     return new_diary
 
 
-# --------------------------------
-# GET MY DIARIES
-# --------------------------------
 
 @app.get("/diary", response_model=list[DiaryResponse])
 def read(
@@ -186,10 +150,6 @@ def read_one(
     return diary
 
 
-# --------------------------------
-# UPDATE DIARY
-# --------------------------------
-
 @app.put("/diary/{id}", response_model=DiaryResponse)
 def update(
     id: int,
@@ -217,10 +177,6 @@ def update(
 
     return existing_diary
 
-
-# --------------------------------
-# DELETE DIARY
-# --------------------------------
 
 @app.delete("/diary/{id}")
 def delete(
@@ -285,10 +241,6 @@ def create_acc(
         "message": "User registered successfully"
     }
 
-
-# --------------------------------
-# LOGIN
-# --------------------------------
 
 @app.post("/login")
 def log(

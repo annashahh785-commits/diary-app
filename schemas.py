@@ -1,38 +1,23 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 
 
-# --------------------------------
-# DIARY CREATE
-# --------------------------------
+class UserCreate(BaseModel):
+    username: str
+    email: EmailStr
+    password: str
+
 
 class DiaryCreate(BaseModel):
-
     title: str
     content: str
 
 
-# --------------------------------
-# DIARY RESPONSE
-# --------------------------------
-
 class DiaryResponse(BaseModel):
-
     id: int
     title: str
     content: str
-    created_at: object
-    updated_at: object
+    user_id: int
+    created_at: datetime
 
     class Config:
         from_attributes = True
-
-
-# --------------------------------
-# USER CREATE
-# --------------------------------
-
-class UserCreate(BaseModel):
-
-    username: str
-    email: str
-    password: str
